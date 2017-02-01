@@ -1,4 +1,3 @@
-# Getting Started
 This document specifies how to get started with Nancy.Swagger. The quickest way to get started is to look at one of the sample projects; they will show you the alternative methods for describing your routes. This document also quickly explains some of the different methods you can approach.
 
 # Witnessing Nancy.Swagger in Action
