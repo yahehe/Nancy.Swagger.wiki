@@ -1,3 +1,5 @@
+_Note: This documentation is a work in progress. If you see any mistakes feel free to report or fix them._
+
 NuGet Package to use: [Nancy.Swagger 2.2.0-alpha (Not Deployed Yet)](https://www.nuget.org/packages/Nancy.Swagger/2.2.0-alpha)
 
 Once you have included the necessary packages in your NancyFx project and configured your bootstrapper and modules, you can start creating the metadata for your routes.
@@ -211,6 +213,30 @@ After that, you can start adding the necessary information to describe the route
 
 ## Extra Notes
 These are notes that don't apply to just one of the above approaches. 
+
+### Info Config
+Swagger-ui expects a json object specifying the meta information for your API, such as the name, version, and contact information. 
+
+This information can be set using the following function: 
+
+    SwaggerMetadataProvider.SetInfo(
+        "Nancy Swagger Example",                                     //Name
+        "v0",                                                        //Version
+        "Our awesome service",                                       //Description
+        new Contact() { EmailAddress = "exampleEmail@example.com"},  //Contact Info
+        "Tier1"                                                      //Service Level
+    );
+
+You can set the security information for your API using the following: 
+
+    var securitySchemeBuilder = new Oauth2SecuritySchemeBuilder();
+    securitySchemeBuilder.Flow(Oauth2Flows.Implicit);
+    securitySchemeBuilder.Description("Authentication with Auth0");
+    securitySchemeBuilder.AuthorizationUrl(@"https://something.auth0.com");
+    securitySchemeBuilder.Scope("openid", "Grants access to user_id");
+    SwaggerMetadataProvider.SetSecuritySchemeBuilder(securitySchemeBuilder, "auth0");
+
+You can set the security information to Basic, Oauth2, or ApiKey.
 
 ### Tags
 
