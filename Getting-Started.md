@@ -10,4 +10,4 @@ To proceed with this section, make sure you already have a [NancyFx](http://nanc
 The following pages are designed to support your intended NancyFx version. 
 
 * [[Nancy.Swagger for NancyFx v2|Nancy.Swagger-for-Nancy-v2]]
-* [[Nancy.Swagger for NancyFx v2|Nancy.Swagger-for-Nancy-v1.4]]
+* [[Nancy.Swagger for NancyFx v1.4|Nancy.Swagger-for-Nancy-v1.4]]
