@@ -108,6 +108,36 @@ _Note: It is important that first string parameter in `DescribeRoute` matches th
 
 Click [here](https://github.com/yahehe/Nancy.Swagger/blob/v2/samples/Nancy.Swagger.Demo/Modules/ServiceDetailsMetadataModule.cs) to view the full example code.
 
+### SwaggerRouteDescriber Options
+This is the list of functions you can use to help describe all of the routes in the MetadataModule.
+* `RouteDescriber.AddBaseTag(Tag)` - This sets a tag to be applies to all of the routes. This should be set before describing routes. 
+* `RouteDescriber.AddAdditionalModels(types)` - This adds models to the model catalog that aren't directly mentioned by your descriptions. See the notes about Models/Schemas at the bottom  of the page.
+
+This is the list of arguments you can use with DescribeRoute and DescribeRouteWithParams
+* `DescribeRoute<Type>` - Where Type is the default response type for your route.
+* `string description` - The name of the route (should match the route name in your NancyModule)
+* `string notes` - The implementation notes of the route
+* `string summary` - The short visible description/title of your route
+* `IEnumerable<HttpResponseMetadata> responseMetadatas` - A list of response objects for your route
+
+    *They should look like this: `new HttpResponseMetadata {Code = 200, Message = "OK"}`
+
+    *Or `new HttpResponseMetadata<Type> {Code = 200, Message = "OK"}` if you want to specify a return type for that response.
+
+* `IEnumerable<Parameter> parameters` - A list of parameter objects for your route
+
+    *They should look like this: `new Parameter{Name = "service", In = ParameterIn.Path, Required = true, Description = "The service's name", Default = "Nancy Swagger Service", Type = "string" }`
+
+    *Or `new BodyParameter<ServiceCustomer>(ModelCatalog) {Name = "user",  Required = true, Description = "The user"}` if you want to create a body parameter.
+
+* `IEnumerable<Tag> tags` - A list of tag objects for your route
+
+    *They should look like this: `new Tag(){Name = "Service/Customers", Description = "Operations of 'Service' relating to Customers"}`
+
+    *To have the same tag for multiple routes, you should save the tag as a local variable and just pass that variable.
+
+* See the full list for SwaggerRouteDescriber [here](https://github.com/yahehe/Nancy.Swagger/blob/v2/src/Nancy.Swagger/Services/RouteUtils/SwaggerRouteDescriber.cs)
+
 ## Describing Using Nancy.Swagger.Annotations
 If you would prefer to not create a separate MetadataModule class for each NancyModule, you can use the annotations approach to mark up your routes in the NancyModule class. 
 
@@ -228,4 +258,4 @@ It is also important to note that, despite having the ability to create the mode
 
 If Class A is set as the type for a response, Class A will be modeled, but Class B will not. This means Class A will not know how to show Class B. (This was intentional, since there were some troublesome classes that broke when their inner classes were automatically modeled, like Date)
 
-To get around this, you will need to explicitly tell Nancy.Swagger to add these models. This can be done by defining the ISwaggerModelDataProvider for the class or by adding the Type to ISwaggerModelCatalog via `_modelCatalog.AddModels(types)` or `_modelCatalog.AddModel<Type>()`. If you are using SwaggerMetadataModule, you can also use R`outeDescriber.AddAdditionalModels(types)`.
+To get around this, you will need to explicitly tell Nancy.Swagger to add these models. This can be done by defining the ISwaggerModelDataProvider for the class or by adding the Type to ISwaggerModelCatalog via `_modelCatalog.AddModels(types)` or `_modelCatalog.AddModel<Type>()`. If you are using SwaggerMetadataModule, you can also use `RouteDescriber.AddAdditionalModels(types)`.
