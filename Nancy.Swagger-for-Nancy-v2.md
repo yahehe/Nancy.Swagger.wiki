@@ -42,7 +42,7 @@ Click [here](https://github.com/yahehe/Nancy.Swagger/blob/v2/samples/Nancy.Swagg
 ### Description Options
 This is the list of options you can use to describe your routes:
 * `op.OperationId("String")` - This should match the name of the route
-* `op.Tag("String")` - The tags are used to separate your functions on the swagger-ui page. You would just include the name here, but you'd need to create and add the tag elsewhere. You can do this by creating a class that implements ISwaggerTagProvider or by adding the Tag directly to the registered ISwaggerTagCatalog object.
+* `op.Tag("String")` - The tags are used to separate your functions on the swagger-ui page. You would just include the name here, but you'd need to create and add the tag elsewhere. See the information about tags at the bottom of this page.
 * `op.Summary("String")` - This is a quick summary/name of the route
 * `op.Description("String")`  - This actually maps to the 'Implementation Notes' section of the swagger doc
 * `op.Response(r => r)` and `op.Response(200, r => r)` - Where r is the ResponseBuilder object and 200 can be replaced with whatever status code you want to define. This defines one of the possible response values for your route.
@@ -178,3 +178,54 @@ After that, you can start adding the necessary information to describe the route
             return user;
         } 
     }
+
+## Extra Notes
+These are notes that don't apply to jsut one of the above approaches. 
+
+### Tags
+
+When describing routes, Tags are only attached by name. The swagger spec requires more information about tags, that are saved in a separate part of the JSON document. This means you will need to specify the tags independently. You can do this by creating a class that implements ISwaggerTagProvider or by adding the Tag directly to the registered ISwaggerTagCatalog object.
+
+    public class UserTagProvider : ISwaggerTagProvider
+    {
+        public Tag GetTag()
+        {
+            return new Tag()
+            {
+                Description = "Operations related to users",
+                Name = "Users"
+            };
+        }
+    }
+
+or
+
+    _modelCatalog.Add(new Tag()
+       {
+           Description = "Operations related to users",
+           Name = "Users"
+       });
+
+If you are using SwaggerMetadataModule, this process will be taken care of for you when you add the specific Tag object to the DescribeRoute functions.
+
+### Models/Schemas
+
+As you should have noticed with all of the approaches above, they all have different ways of setting the type for a response object or for a body parameter.
+
+If you use the default methods, the type will automatically be modeled and returned with your swagger JSON document. 
+But if you would like to add extra information to your models, you can create a class that extends ISwaggerModelDataProvider. This will automatically be added to the model catalog with all your values set.
+
+It is also important to note that, despite having the ability to create the models for classes automatically, the process does not create models for inner classes automatically. For example, if you have the following objects:
+
+    class A {
+        public String Name {get; set;}
+        public B SubClass {get; set;}
+    }
+
+    class B {
+        public String Name {get; set;}
+    }
+
+If Class A is set as the type for a response, Class A will be modeled, but Class B will not. This means Class A will not know how to show Class B. (This was intentional, since there were some troublesome classes that broke when their inner classes were automatically modeled, like Date)
+
+To get around this, you will need to explicitly tell Nancy.Swagger to add these models. This can be done by defining the ISwaggerModelDataProvider for the class or by adding the Type to ISwaggerModelCatalog via `_modelCatalog.AddModels(types)` or `_modelCatalog.AddModel<Type>()`
