@@ -122,21 +122,21 @@ This is the list of arguments you can use with DescribeRoute and DescribeRouteWi
 * `string summary` - The short visible description/title of your route
 * `IEnumerable<HttpResponseMetadata> responseMetadatas` - A list of response objects for your route
 
-    *They should look like this: `new HttpResponseMetadata {Code = 200, Message = "OK"}`
+    * They should look like this: `new HttpResponseMetadata {Code = 200, Message = "OK"}`
 
-    *Or `new HttpResponseMetadata<Type> {Code = 200, Message = "OK"}` if you want to specify a return type for that response.
+    * Or `new HttpResponseMetadata<Type> {Code = 200, Message = "OK"}` if you want to specify a return type for that response.
 
 * `IEnumerable<Parameter> parameters` - A list of parameter objects for your route
 
-    *They should look like this: `new Parameter{Name = "service", In = ParameterIn.Path, Required = true, Description = "The service's name", Default = "Nancy Swagger Service", Type = "string" }`
+    * They should look like this: `new Parameter{Name = "service", In = ParameterIn.Path, Required = true, Description = "The service's name", Default = "Nancy Swagger Service", Type = "string" }`
 
-    *Or `new BodyParameter<ServiceCustomer>(ModelCatalog) {Name = "user",  Required = true, Description = "The user"}` if you want to create a body parameter.
+    * Or `new BodyParameter<ServiceCustomer>(ModelCatalog) {Name = "user",  Required = true, Description = "The user"}` if you want to create a body parameter.
 
 * `IEnumerable<Tag> tags` - A list of tag objects for your route
 
-    *They should look like this: `new Tag(){Name = "Service/Customers", Description = "Operations of 'Service' relating to Customers"}`
+    * They should look like this: `new Tag(){Name = "Service/Customers", Description = "Operations of 'Service' relating to Customers"}`
 
-    *To have the same tag for multiple routes, you should save the tag as a local variable and just pass that variable.
+    * To have the same tag for multiple routes, you should save the tag as a local variable and just pass that variable.
 
 * See the full list for SwaggerRouteDescriber [here](https://github.com/yahehe/Nancy.Swagger/blob/v2/src/Nancy.Swagger/Services/RouteUtils/SwaggerRouteDescriber.cs)
 
@@ -256,7 +256,7 @@ When describing routes, Tags are only attached by name. The swagger spec require
 
 or
 
-    _modelCatalog.Add(new Tag()
+    _tagCatalog.Add(new Tag()
        {
            Description = "Operations related to users",
            Name = "Users"
