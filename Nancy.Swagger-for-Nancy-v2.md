@@ -180,7 +180,7 @@ After that, you can start adding the necessary information to describe the route
     }
 
 ## Extra Notes
-These are notes that don't apply to jsut one of the above approaches. 
+These are notes that don't apply to just one of the above approaches. 
 
 ### Tags
 
@@ -228,4 +228,4 @@ It is also important to note that, despite having the ability to create the mode
 
 If Class A is set as the type for a response, Class A will be modeled, but Class B will not. This means Class A will not know how to show Class B. (This was intentional, since there were some troublesome classes that broke when their inner classes were automatically modeled, like Date)
 
-To get around this, you will need to explicitly tell Nancy.Swagger to add these models. This can be done by defining the ISwaggerModelDataProvider for the class or by adding the Type to ISwaggerModelCatalog via `_modelCatalog.AddModels(types)` or `_modelCatalog.AddModel<Type>()`
+To get around this, you will need to explicitly tell Nancy.Swagger to add these models. This can be done by defining the ISwaggerModelDataProvider for the class or by adding the Type to ISwaggerModelCatalog via `_modelCatalog.AddModels(types)` or `_modelCatalog.AddModel<Type>()`. If you are using SwaggerMetadataModule, you can also use R`outeDescriber.AddAdditionalModels(types)`.
