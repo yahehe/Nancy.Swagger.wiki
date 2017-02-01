@@ -37,6 +37,41 @@ You will then want to return to your MetadataModule and start the describing fun
 
 _Note: It is important that the string index in `Describe["string"]` matches the name of the route, so it will be mapped correctly._
 
+Click [here](https://github.com/yahehe/Nancy.Swagger/blob/v2/samples/Nancy.Swagger.Demo/Modules/HomeMetadataModule.cs) to view the full example code.
+
+### Description Options
+This is the list of options you can use to describe your routes:
+* `op.OperationId("String")` - This should match the name of the route
+* `op.Tag("String")` - The tags are used to separate your functions on the swagger-ui page. You would just include the name here, but you'd need to create and add the tag elsewhere. You can do this by creating a class that implements ISwaggerTagProvider or by adding the Tag directly to the registered ISwaggerTagCatalog object.
+* `op.Summary("String")` - This is a quick summary/name of the route
+* `op.Description("String")`  - This actually maps to the 'Implementation Notes' section of the swagger doc
+* `op.Response(r => r)` and `op.Response(200, r => r)` - Where r is the ResponseBuilder object and 200 can be replaced with whatever status code you want to define. This defines one of the possible response values for your route.
+
+    * `r.Description("String")`- This should describe the reason for this response being returned. It can be the status text that is returned with your status code. 
+
+    * `r.Schema<Type>()`- Where Type defines the return type that is being returned with this particular status code.
+
+    * `r.Header("String", header)`- This defines what headers will be returned with this response.
+
+    * See more [here](https://github.com/yahehe/Nancy.Swagger/blob/v2/src/Swagger.ObjectModel/Builders/ResponseBuilder.cs)
+
+* `op.Parameter(p)` - Where p is the Parameter object; (This should be the ParamaterBuilder object, but for some reason the builder's functions are private - this should be fixed). This defines one of the possible parameter values for your route.
+
+    * p = new Parameter() { Name = "string", In = ParameterIn.[Form|Header|Path|Query], ... }    
+
+    * See more [here](https://github.com/yahehe/Nancy.Swagger/blob/v2/src/Swagger.ObjectModel/Parameter.cs)
+
+* `op.BodyParameter(bp => bp)` - Where r is the BodyParameterBuilder object. This defines the body parameter info for your route.
+
+    * `bp.Description("String")`- This should describe what the body represents
+
+    * `bp.Name("String")`- The name of this parameter
+
+    * `bp.Schema<Type>()`- Where Type defines the type that the body represents
+
+    * See more [here](https://github.com/yahehe/Nancy.Swagger/blob/v2/src/Swagger.ObjectModel/Builders/BodyParameterBuilder.cs)
+
+* See the full list for OperationBuilder [here](https://github.com/yahehe/Nancy.Swagger/blob/v2/src/Swagger.ObjectModel/Builders/OperationBuilder.cs)
 
 ## Describing Using SwaggerMetadataModule
 The SwaggerMetadataModule class is designed as a wrapper around the Builders to allow for ease of creating descriptions using concrete functions; it also provides some extra utilities to make your describing process, such as adding tags to an entire module and adding extra models.
@@ -71,6 +106,7 @@ And then you would return to the MetadataModule to describe the route. The GetDe
 
 _Note: It is important that first string parameter in `DescribeRoute` matches the name of the route, so it will be mapped correctly._
 
+Click [here](https://github.com/yahehe/Nancy.Swagger/blob/v2/samples/Nancy.Swagger.Demo/Modules/ServiceDetailsMetadataModule.cs) to view the full example code.
 
 ## Describing Using Nancy.Swagger.Annotations
 If you would prefer to not create a separate MetadataModule class for each NancyModule, you can use the annotations approach to mark up your routes in the NancyModule class. 
