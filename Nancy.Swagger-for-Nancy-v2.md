@@ -211,6 +211,12 @@ After that, you can start adding the necessary information to describe the route
         } 
     }
 
+By default, all routes will be described in the swagger.json document, (e.g., the /swagger.json and /api-docs links will show up on the UI, as well as any others NancyModule routes created by you or any other libraries).
+This is great for debugging, because it will clearly show you which route descriptions may be malformed, but it may also clutter your swagger-ui page with routes you don't want to be visible.
+This can be disabled by adding the following line to your bootstrapper:
+
+    SwaggerAnnotationsConfig.ShowOnlyAnnotatedRoutes = true;
+
 ## Extra Notes
 These are notes that don't apply to just one of the above approaches. 
 
