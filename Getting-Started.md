@@ -1,7 +1,7 @@
 This document specifies how to get started with Nancy.Swagger. The quickest way to get started is to look at one of the sample projects; they will show you the alternative methods for describing your routes. This document also quickly explains some of the different methods you can approach.
 
 # Witnessing Nancy.Swagger in Action
-If you would like to see Nancy.Swagger in action, download the repo and debug one of the sample projects in Visual Studios. When the server starts, it should direct you to the Swagger-ui page in your browser that displays all of the route information.
+If you would like to see Nancy.Swagger in action, download this repo and the [swagger-ui](https://github.com/swagger-api/swagger-ui) project. Place swagger-ui's dist folder in the examples' folder such that the following folder structure exists: Nancy.Swagger/samples/Nancy.Swagger.*.Example/swagger-ui/dist. After that, debug one of the sample projects in Visual Studios. When the server starts, it should direct you to the swagger-ui page in your browser that displays all of the route information; you may need to redirect the swagger-ui's target at the top of the page to point to your local machine, (e.g., http://localhost:50967/swagger.json).
 
 If you would like to view the swagger JSON document, hit the following route `/api-docs`!
 
