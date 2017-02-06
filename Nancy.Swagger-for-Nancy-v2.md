@@ -57,7 +57,7 @@ This is the list of options you can use to describe your routes:
 
     * See more [here](https://github.com/yahehe/Nancy.Swagger/blob/v2/src/Swagger.ObjectModel/Builders/ResponseBuilder.cs)
 
-* `op.Parameter(p)` - Where p is the Parameter object; (This should be the ParamaterBuilder object, but for some reason the builder's functions are private - this should be fixed). This defines one of the possible parameter values for your route
+* `op.Parameter(p)` - Where p is the Parameter object; (This should be the ParameterBuilder object, but for some reason the builder's functions are private - this should be fixed). This defines one of the possible parameter values for your route
 
     * p = new Parameter() { Name = "string", In = ParameterIn.[Form|Header|Path|Query], ... }    
 
