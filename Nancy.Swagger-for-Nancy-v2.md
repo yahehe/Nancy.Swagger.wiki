@@ -291,3 +291,13 @@ It is also important to note that, despite having the ability to create the mode
 If Class A is set as the type for a response, Class A will be modeled, but Class B will not. This means Class A will not know how to show Class B. (This was intentional, since there were some troublesome classes that broke when their inner classes were automatically modeled, like Date)
 
 To get around this, you will need to explicitly tell Nancy.Swagger to add these models. This can be done by defining the ISwaggerModelDataProvider for the class or by adding the Type to ISwaggerModelCatalog via `_modelCatalog.AddModels(types)` or `_modelCatalog.AddModel<Type>()`. If you are using SwaggerMetadataModule, you can also use `RouteDescriber.AddAdditionalModels(types)`.
+
+### SwaggerTypeMapping
+
+Sometimes you may want to represent a type in your swagger output as another type. For example, if one of your classes used by your modules has a `DateTime` field called 'Timestamp' but that `DateTime` object is automatically converted from/to a `string` by Nancy, then you would want the swagger to say that 'Timestamp' is a string. You could also have a similar situation if you're using Nancy's [custom JSON serializers](https://github.com/NancyFx/Nancy/wiki/Extending-Serialization-with-Converters).
+
+For these situations, the SwaggerTypeMapping class comes in handy. This class allows you to easily say that a certain type should be resolved to another type during the generation of the swagger document. 
+
+For example, you can do the following to represent a `DateTime` as a `string`.
+
+    SwaggerTypeMapping.AddTypeMapping(typeof(DateTime), typeof(string));
