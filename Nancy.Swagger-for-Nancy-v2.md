@@ -1,12 +1,13 @@
 _Note: This documentation is a work in progress. If you see any mistakes feel free to report or fix them._
 
-NuGet Package to use: [Nancy.Swagger 2.2.0-alpha (Not Deployed Yet)](https://www.nuget.org/packages/Nancy.Swagger/2.2.0-alpha)
+NuGet Package to use: [Nancy.Swagger](https://www.nuget.org/packages/Nancy.Swagger)
 
 Once you have included the necessary packages in your NancyFx project and configured your bootstrapper and modules, you can start creating the metadata for your routes.
 
 ## Describing Using Builders
 The original way to describe your routes is to use the builder methods. 
-To get started for describing routes for \<Name\>Module, you need to create a \<Name\>MetadataModule that extends MetadataModule\<PathItem\>.
+To get started for describing routes for \<Name\>Module, you need to create a \<Name\>MetadataModule that extends MetadataModule\<PathItem\>. 
+
 For example, if you wanted to create a metadata module for your 'HomeModule', you would do the following:
    
     public class HomeMetadataModule : MetadataModule<PathItem>
@@ -16,6 +17,13 @@ For example, if you wanted to create a metadata module for your 'HomeModule', yo
 
         }
     }
+
+_Note:_
+The Module and MetadataModule must use the corresponding namespace patterns (where `[namespace]` can be whatever you want): 
+* `[namespace]` and `[namespace]`
+* `[namespace]` and `[namespace].Metadata`
+* `[namespace].Modules` and `[namespace].Metadata`
+* See [NancyFx](https://github.com/NancyFx/Nancy/blob/master/src/Nancy.Metadata.Modules/DefaultMetadataModuleConventions.cs) for more info.
 
 Make sure that your routes have names in the actual NancyModule. For example, if you wanted to have a GetUsers route in HomeModule, it should look something like this, with the last parameter being the name:
 
@@ -143,7 +151,7 @@ This is the list of arguments you can use with DescribeRoute and DescribeRouteWi
 ## Describing Using Nancy.Swagger.Annotations
 If you would prefer to not create a separate MetadataModule class for each NancyModule, you can use the annotations approach to mark up your routes directly in the NancyModule class. 
 
-First, you will need to add one more package/reference to your project: [Nancy.Swagger.Annotations 2.2.0-alpha (Not Deployed Yet)](https://www.nuget.org/packages/Nancy.Swagger.Annotations/2.2.0-alpha)
+First, you will need to add one more package/reference to your project: [Nancy.Swagger.Annotations](https://www.nuget.org/packages/Nancy.Swagger.Annotations)
 
 _Note: In Swagger.Nancy.Annotations current state, it does not do everything that Nancy.Swagger does for routes. Future work should be done to make the Annotations approach more of a wrapper around Nancy.Swagger's default metadata provider._
 
