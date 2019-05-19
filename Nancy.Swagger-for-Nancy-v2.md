@@ -47,7 +47,7 @@ You will then want to return to your MetadataModule and start the describing fun
 
 _Note: It is important that the string index in `Describe["string"]` matches the name of the route, so it will be mapped correctly._
 
-Click [here](https://github.com/yahehe/Nancy.Swagger/blob/v2/samples/Nancy.Swagger.Demo/Modules/HomeMetadataModule.cs) to view the full example code.
+Click [here](https://github.com/yahehe/Nancy.Swagger/blob/master/samples/Nancy.Swagger.Demo/Modules/HomeMetadataModule.cs) to view the full example code.
 
 ### Description Options
 This is the list of options you can use to describe your routes:
